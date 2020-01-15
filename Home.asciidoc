@@ -1,0 +1,35 @@
+:toc:
+:imagesdir: img
+
+= プロジェクト
+V 1.0.0
+
+== 開始手順
+プロジェクトの開始手順。新規でのプロジェクト開始手順は `StartProject.adoc` を参照。
+
+=== 前提条件
+
+. `Docker` がインストールされている
+. `git` がインストールされている
+
+=== 動作確認
+
+. `$ git clone https://github.com/salvage0707-sgt/rails_api_template.git appname`
+. `$ docker-compose build`
+. `$ docker-compose up -d`
+. `$ docker-compose run web rails db:create`
+. `http://localhost:3000/system/test` にアクセスして、メッセージが帰ってきたらOK 。
+. `$ docker-compose down`
+
+=== プロジェクトの設定を反映
+プロジェクトルートで実行する。
+
+. `$ bin/init`
+
+== プロジェクトの設定
+
+=== 静的コード解析
+commit時に `rubocop` でコードチェックされる。自動修正可能なものは、自動修正される。
+
+== コードのセキュリティチェック
+commit時に `brekeman` でコードチェックされる。セキュリティ面に問題があるコードがある場合に指摘される。

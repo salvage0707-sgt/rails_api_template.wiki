@@ -22,6 +22,11 @@
 . `$ git remote set-url origin url` +
 ※ `url` はpush先リポジトリのURL。
 
+=== プロジェクトの設定を反映
+プロジェクト固有の設定を反映する。
+
+. `$ bin/init`
+
 == リポジトリにpush
 
 . `README.adoc` をプロジェクトのものに書き換える。

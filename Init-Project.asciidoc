@@ -3,15 +3,12 @@
 
 = プロジェクト開始手順
 
-== 開始手順
-新規でプロジェクトを開始する手順。
-
-=== 前提条件
+== 前提条件
 
 . `Docker` がインストールされている
 . `git` がインストールされている
 
-=== 動作確認
+== 動作確認
 
 . `$ git clone https://github.com/salvage0707-sgt/rails_api_template.git appname`
 . `$ docker-compose build`
@@ -20,37 +17,37 @@
 . `http://localhost:3000/system/test` にアクセスして、メッセージが帰ってきたらOK 。
 . `$ docker-compose down`
 
-=== originに新規作成したリポジトリのURLを設定
+== originに新規作成したリポジトリのURLを設定
 
 . `$ git remote set-url origin url` +
 ※ `url` はpush先リポジトリのURL。
 
-=== リポジトリにpush
+== リポジトリにpush
 
 . `README.adoc` をプロジェクトのものに書き換える。
 . `$ git add -A`
 . `$ git commit -m "start appname project"`
 . `$ git push -u origin master`
 
-=== Herokuの初期設定
+== Herokuの初期設定
 `Heroku.adoc` 「初期設定」参照
 
-==== クレジットカード登録
+=== クレジットカード登録
 
 . 右上のユーザーアイコンを選択。
 . `Account Settings` を選択。
 . `Billing` を選択。
 . `Billing Information` で `Add Credit Card` で追加。
 
-==== 環境変数設定
+=== 環境変数設定
 
-. `$ heroku config:set RAILS_ENV=production`
-. `$ heroku config:set TZ=Asia/Tokyo`
-. `$ heroku config:set LANG=ja_JP.UTF-8`
+. `$ heroku config:set RAILS_ENV==production`
+. `$ heroku config:set TZ==Asia/Tokyo`
+. `$ heroku config:set LANG==ja_JP.UTF-8`
 
 .環境変数
-|===
-|変数名 |値 |
+|====
+|変数名 |値 
 
 |RAILS_ENV
 |production
@@ -61,9 +58,9 @@
 |LANG
 |ja_JP.UTF-8
 
-|===
+|====
 
-==== デプロイ(初回)
+=== デプロイ(初回)
 プロジェクト開始手順が完了していることが前提。
 
 . `$ cd application`
@@ -80,7 +77,7 @@
 . `$ heroku run rails db:migrate`
 . `$ heroku open`
 
-==== スリープ防止
+=== スリープ防止
 30分アクセスしないと、スリープ状態に入ってしまうのを `Heroku Scheduler` を使用して防止する。
 
 . `$ heroku addons:create scheduler:standard` でアドオンを追加。
@@ -91,7 +88,7 @@
 . 表「スケージュール設定」で設定。
 
 .スケジュール設定
-|===
+|====
 |項目 |値
 
 |Schedule
@@ -100,13 +97,13 @@
 |Run Command
 |curl [アプリのURLルートパス]/system/test
 
-|===
+|====
 
-=== CircleCIの初期設定
+== CircleCIの初期設定
 https://circleci.com/
 
 
-==== 基本設定
+=== 基本設定
 masterブランチにpushされた際の、デプロイ設定。
 
 . CircleCIの `Add Projects` にて、対象のリポジトリを設定。
@@ -114,7 +111,7 @@ masterブランチにpushされた際の、デプロイ設定。
 . 必要に応じてGithub認証を行う。
 . CircleCIの `Job` 画面を開き、対象リポジトリのmasterブランチを対象に `build` が行われている事を確認。
 
-==== Herokuへのデプロイ設定
+=== Herokuへのデプロイ設定
 `master` ブランチに更新があった場合に自動デプロイをする設定。Heroku CLIで事前に、ログイン、初回デプロイを完了しておく(`Heroku.adoc` 参考)。
 
 . アプリ名を取得。
@@ -123,7 +120,7 @@ masterブランチにpushされた際の、デプロイ設定。
     - アプリ作成時にアプリ名を指定していない場合(`$ heroku create`)
         .. `$ heroku open` でアプリを開く。
         .. URLを確認し　`herokuapp.com` の前をメモ。 +
-        例) `https://fast-fortress-35448.herokuapp.com/` => `fast-fortress-35448`
+        例) `https://fast-fortress-35448.herokuapp.com/` ==> `fast-fortress-35448`
 . 対象のHerokuアプリのAPIキーを取得。
     .. `$ heroku authorizations:create -d "getting started token"` でキーを発行。  
     ----
@@ -153,7 +150,7 @@ masterブランチにpushされた際の、デプロイ設定。
     .. パス `system/test` を開き、`home_controller#index` での変更が反映されていることを確認。
 
 .Heroku 環境変数
-|====
+|=====
 |変数名 |値
 
 |HEROKU_APP_NAME
@@ -168,15 +165,15 @@ masterブランチにpushされた際の、デプロイ設定。
 |HEROKU_LOGIN
 |Herokuアカウントのメールアドレス
 
-|====
+|=====
 
-==== メール通知設定
+=== メール通知設定
 
 1. 右上のユーザーアイコンから、`User Settings` を選択。
 1. `Notification Settings` を選択。
 1. `Default Email Notifications` で指定の設定を選択。
 
-==== チャットツール(Slack)
+=== チャットツール(Slack)
 通知を受け取るSlack側で設定する。
 
 . 通知を受け取るチャンネルを追加(任意)。

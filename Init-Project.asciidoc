@@ -44,11 +44,34 @@
 . `Billing` を選択。
 . `Billing Information` で `Add Credit Card` で追加。
 
+
+=== デプロイ(初回)
+プロジェクト開始手順が完了していることが前提。
+
+. `$ cd application`
+. `$ docker-compose build`
+. `$ docker-compose up -d`
+. `$ cd ..`
+. `$ heroku login`
+. `$ heroku container:login`
+. `$ cd application`
+. `$ heroku create appname`
+. `$ heroku container:push web`
+. 「環境変数設定」を行う。
+. `$ heroku addons:create heroku-postgresql:hobby-dev`
+. `$ heroku container:release web`
+. `$ heroku run rails db:migrate`
+. `$ heroku open`(ルートパスは開かない)
+. 
+
 === 環境変数設定
 
 . `$ heroku config:set RAILS_ENV==production`
 . `$ heroku config:set TZ==Asia/Tokyo`
 . `$ heroku config:set LANG==ja_JP.UTF-8`
+. Railsのシークレットキーを生成。
+.. `$ docker-compose run web rake secret`
+.. `$ heroku config:set SECRET_KEY_BASE==シークレットキー`
 
 .環境変数
 |====
@@ -63,24 +86,10 @@
 |LANG
 |ja_JP.UTF-8
 
+|SECRET_KEY_BASE
+|生成したシークレットキー
+
 |====
-
-=== デプロイ(初回)
-プロジェクト開始手順が完了していることが前提。
-
-. `$ cd application`
-. `$ docker-compose build`
-. `$ docker-compose up -d`
-. `$ cd ..`
-. `$ heroku login`
-. `$ heroku container:login`
-. `$ cd application`
-. `$ heroku create appname`
-. `$ heroku container:push web`
-. `$ heroku addons:create heroku-postgresql:hobby-dev`
-. `$ heroku container:release web`
-. `$ heroku run rails db:migrate`
-. `$ heroku open`
 
 === スリープ防止
 30分アクセスしないと、スリープ状態に入ってしまうのを `Heroku Scheduler` を使用して防止する。
